@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Рамадан — Время Благодати</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8c96d;
+    --deep-blue: #0a1628;
+    --mid-blue: #112240;
+    --navy: #1a3a5c;
+    --teal: #1e6b7e;
+    --cream: #f5e6c8;
+    --white: #fdf8ef;
+    --text: #e8d9b5;
+    --star: #f7d154;
+    --nav-h: 70px;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep-blue);
+    color: var(--text);
+    font-family: 'Montserrat', sans-serif;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Stars background */
+  .stars {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .star {
+    position: absolute;
+    background: var(--star);
+    border-radius: 50%;
+    animation: twinkle var(--dur, 3s) infinite alternate;
+  }
+  @keyframes twinkle {
+    0% { opacity: 0.2; transform: scale(1); }
+    100% { opacity: 1; transform: scale(1.3); }
+  }
+
+  /* Moon decoration */
+  .moon-deco {
+    position: fixed;
+    top: 16px;
+    right: 50px;
+    width: 64px;
+    height: 64px;
+    z-index: 1;
+    animation: moonFloat 6s ease-in-out infinite;
+  }
+  @keyframes moonFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .moon-deco svg { width: 100%; height: 100%; }
+
+  /* ── HEADER ─────────────────────────────────── */
+  header {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: clamp(40px, 8vw, 70px) clamp(16px, 5vw, 40px) clamp(24px, 5vw, 40px);
+    border-bottom: 1px solid rgba(201,168,76,0.25);
+    background: linear-gradient(180deg, rgba(10,22,40,0.95) 0%, transparent 100%);
+  }
+  .bismillah {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1.4rem, 5vw, 2.2rem);
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-shadow: 0 0 30px rgba(201,168,76,0.5);
+    animation: fadeDown 1s ease forwards;
+  }
+  .title-main {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 6vw, 3.5rem);
+    color: var(--white);
+    margin: 12px 0 6px;
+    animation: fadeDown 1.2s ease forwards;
+    line-height: 1.2;
+  }
+  .title-sub {
+    font-size: clamp(0.65rem, 2vw, 0.85rem);
+    letter-spacing: clamp(1px, 1vw, 3px);
+    color: var(--gold-light);
+    text-transform: uppercase;
+    animation: fadeDown 1.4s ease forwards;
+  }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── DESKTOP TABS (hidden on mobile) ──────── */
+  .tabs-desktop {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 20px 16px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    background: rgba(17,34,64,0.8);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--text);
+    padding: 10px 22px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    white-space: nowrap;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tab-btn:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+  .tab-btn.active {
+    background: linear-gradient(135deg, var(--gold) 0%, #a07830 100%);
+    border-color: var(--gold);
+    color: var(--deep-blue);
+    font-weight: 700;
+    box-shadow: 0 4px 20px rgba(201,168,76,0.35);
+  }
+
+  /* ── MOBILE BOTTOM NAV ──────────────────────── */
+  .nav-mobile {
+    display: none;
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(8,18,36,0.97);
+    border-top: 1px solid rgba(201,168,76,0.25);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+  .nav-mobile-inner {
+    display: flex;
+    justify-content: space-around;
+    align-items: stretch;
+    height: var(--nav-h);
+  }
+  .nav-mobile-btn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    background: none;
+    border: none;
+    color: rgba(201,168,76,0.45);
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    padding: 8px 2px;
+    -webkit-tap-highlight-color: transparent;
+    position: relative;
+  }
+  .nav-mobile-btn .nav-icon { font-size: 1.25rem; line-height: 1; transition: transform 0.2s; }
+  .nav-mobile-btn.active { color: var(--gold); }
+  .nav-mobile-btn.active .nav-icon { transform: scale(1.18); }
+  .nav-mobile-btn.active::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 30px; height: 2px;
+    background: var(--gold);
+    border-radius: 0 0 4px 4px;
+    box-shadow: 0 0 10px rgba(201,168,76,0.6);
+  }
+
+  /* ── CONTENT ────────────────────────────────── */
+  .content {
+    position: relative;
+    z-index: 10;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 clamp(12px, 4vw, 24px) 100px;
+  }
+  .section { display: none; animation: fadeIn 0.4s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTION TITLE ──────────────────────────── */
+  .sec-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.35rem, 4vw, 1.8rem);
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: clamp(20px, 4vw, 32px);
+    position: relative;
+    padding-top: clamp(20px, 4vw, 32px);
+  }
+  .sec-title::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 8px auto 0;
+  }
+
+  /* ── DUA CARD ───────────────────────────────── */
+  .dua-card {
+    background: linear-gradient(135deg, rgba(17,34,64,0.92) 0%, rgba(26,58,92,0.65) 100%);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: clamp(14px, 3vw, 20px);
+    padding: clamp(16px, 4vw, 28px) clamp(16px, 5vw, 32px);
+    margin-bottom: clamp(14px, 3vw, 20px);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    backdrop-filter: blur(12px);
+  }
+  @media (hover: hover) {
+    .dua-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(201,168,76,0.15);
+      border-color: rgba(201,168,76,0.5);
+    }
+  }
+  .dua-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: linear-gradient(180deg, var(--gold), transparent);
+    border-radius: 20px 0 0 20px;
+  }
+  .dua-label {
+    font-size: clamp(0.62rem, 1.8vw, 0.72rem);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 12px;
+    font-weight: 600;
+    padding-right: 90px; /* space for copy btn */
+  }
+  .dua-arabic {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1.3rem, 4vw, 1.75rem);
+    color: var(--cream);
+    text-align: right;
+    line-height: 2;
+    direction: rtl;
+    margin-bottom: 14px;
+    text-shadow: 0 0 20px rgba(245,230,200,0.2);
+    word-break: break-word;
+  }
+  .dua-transliteration {
+    font-style: italic;
+    font-size: clamp(0.75rem, 2vw, 0.83rem);
+    color: var(--gold-light);
+    margin-bottom: 10px;
+    line-height: 1.7;
+  }
+  .dua-translation {
+    font-size: clamp(0.8rem, 2.2vw, 0.88rem);
+    line-height: 1.75;
+    color: var(--text);
+    opacity: 0.9;
+  }
+  .dua-source {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 0.68rem;
+    color: rgba(201,168,76,0.6);
+    font-style: italic;
+  }
+
+  /* Copy button */
+  .copy-btn {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold);
+    padding: 6px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.68rem;
+    font-family: 'Montserrat', sans-serif;
+    transition: all 0.2s;
+    min-height: 32px;
+    white-space: nowrap;
+  }
+  .copy-btn:hover { background: rgba(201,168,76,0.3); }
+  .copy-btn.copied { background: rgba(0,180,100,0.2); border-color: #00b464; color: #00e07d; }
+
+  /* ── TIMER ──────────────────────────────────── */
+  .timer-box {
+    background: linear-gradient(135deg, rgba(17,34,64,0.95) 0%, rgba(26,58,92,0.7) 100%);
+    border: 1px solid rgba(201,168,76,0.35);
+    border-radius: clamp(16px, 3vw, 24px);
+    padding: clamp(24px, 5vw, 36px) clamp(16px, 4vw, 24px);
+    text-align: center;
+    margin-bottom: clamp(16px, 3vw, 28px);
+    backdrop-filter: blur(12px);
+  }
+  .timer-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+    color: var(--gold-light);
+    margin-bottom: 16px;
+  }
+  .timer-display {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 10vw, 4.2rem);
+    color: var(--gold);
+    letter-spacing: clamp(2px, 1vw, 6px);
+    text-shadow: 0 0 30px rgba(201,168,76,0.4);
+    line-height: 1;
+  }
+  .timer-label {
+    font-size: 0.7rem;
+    letter-spacing: 1.5px;
+    color: var(--text);
+    opacity: 0.55;
+    margin-top: 8px;
+    text-transform: uppercase;
+  }
+  .time-input-group {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 18px;
+  }
+  .time-input-group label {
+    font-size: 0.78rem;
+    color: var(--gold-light);
+    letter-spacing: 0.5px;
+  }
+  .time-input-group input[type="time"] {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--cream);
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    cursor: pointer;
+    min-height: 44px;
+  }
+  .time-input-group input[type="time"]:focus { border-color: var(--gold); }
+
+  /* ── INFO GRID ──────────────────────────────── */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: clamp(10px, 2vw, 16px);
+    margin-bottom: clamp(20px, 4vw, 28px);
+  }
+  .info-card {
+    background: linear-gradient(135deg, rgba(17,34,64,0.85), rgba(26,58,92,0.5));
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 16px;
+    padding: clamp(16px, 3vw, 22px) clamp(14px, 3vw, 20px);
+    text-align: center;
+    transition: transform 0.3s;
+  }
+  @media (hover: hover) { .info-card:hover { transform: translateY(-3px); } }
+  .info-icon { font-size: clamp(1.6rem, 4vw, 2rem); margin-bottom: 10px; }
+  .info-card h3 { font-family: 'Playfair Display', serif; font-size: clamp(0.9rem, 2.5vw, 1rem); color: var(--gold); margin-bottom: 8px; }
+  .info-card p { font-size: clamp(0.76rem, 2vw, 0.83rem); line-height: 1.65; color: var(--text); opacity: 0.85; }
+
+  /* ── TASBIH ─────────────────────────────────── */
+  .tasbih-wrap { text-align: center; padding: 10px 0; }
+  .tasbih-count {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(4rem, 20vw, 7rem);
+    color: var(--gold);
+    line-height: 1;
+    text-shadow: 0 0 40px rgba(201,168,76,0.4);
+    transition: transform 0.1s;
+  }
+  .tasbih-count.bump { transform: scale(1.1); }
+  .tasbih-label { font-family: 'Amiri', serif; font-size: clamp(1.2rem, 4vw, 1.5rem); color: var(--gold-light); margin: 10px 0 4px; }
+  .tasbih-sub { font-size: 0.72rem; letter-spacing: 2px; color: var(--text); opacity: 0.5; text-transform: uppercase; margin-bottom: 24px; }
+  .tasbih-btn {
+    width: clamp(120px, 35vw, 160px);
+    height: clamp(120px, 35vw, 160px);
+    background: radial-gradient(circle, rgba(201,168,76,0.18) 0%, rgba(201,168,76,0.04) 70%);
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    color: var(--gold);
+    font-size: clamp(2rem, 6vw, 2.8rem);
+    cursor: pointer;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 30px rgba(201,168,76,0.2), inset 0 0 30px rgba(201,168,76,0.05);
+    touch-action: manipulation;
+    user-select: none;
+  }
+  .tasbih-btn:active {
+    transform: scale(0.91);
+    background: radial-gradient(circle, rgba(201,168,76,0.32) 0%, rgba(201,168,76,0.1) 70%);
+    box-shadow: 0 0 50px rgba(201,168,76,0.35);
+  }
+  .tasbih-controls { display: flex; gap: 10px; justify-content: center; margin-top: 22px; flex-wrap: wrap; }
+  .tasbih-select, .tasbih-reset {
+    padding: 10px 18px;
+    border-radius: 20px;
+    border: 1px solid rgba(201,168,76,0.4);
+    background: rgba(17,34,64,0.85);
+    color: var(--text);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.78rem;
+    cursor: pointer;
+    outline: none;
+    min-height: 44px;
+    -webkit-appearance: none;
+  }
+  .tasbih-reset { color: var(--gold); }
+  .tasbih-target { font-size: 0.73rem; color: var(--text); opacity: 0.5; margin-top: 10px; }
+  .tasbih-progress {
+    width: min(240px, 70vw);
+    height: 5px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 3px;
+    margin: 14px auto 0;
+    overflow: hidden;
+  }
+  .tasbih-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--teal), var(--gold));
+    border-radius: 3px;
+    transition: width 0.3s ease;
+  }
+
+  /* ── FOOTER ─────────────────────────────────── */
+  footer {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 20px 16px;
+    font-size: 0.7rem;
+    color: rgba(201,168,76,0.4);
+    letter-spacing: 1px;
+    border-top: 1px solid rgba(201,168,76,0.12);
+  }
+
+  .ornament {
+    text-align: center;
+    font-size: 1.3rem;
+    color: rgba(201,168,76,0.4);
+    margin: 28px 0 18px;
+    letter-spacing: 10px;
+  }
+
+  .iftar-highlight {
+    background: linear-gradient(135deg, rgba(30,107,126,0.3) 0%, rgba(17,34,64,0.9) 100%);
+    border-color: rgba(30,107,126,0.5);
+  }
+  .iftar-highlight::before { background: linear-gradient(180deg, var(--teal), transparent); }
+
+  /* ── RESPONSIVE BREAKPOINTS ─────────────────── */
+
+  /* Tablet */
+  @media (max-width: 768px) {
+    .moon-deco { width: 50px; height: 50px; right: 16px; top: 12px; }
+    .tabs-desktop { padding: 14px 12px; gap: 6px; }
+    .tab-btn { font-size: 0.76rem; padding: 8px 14px; }
+  }
+
+  /* Mobile — show bottom nav, hide desktop tabs */
+  @media (max-width: 600px) {
+    .tabs-desktop { display: none; }
+    .nav-mobile { display: block; }
+    .moon-deco { display: none; }
+
+    .content {
+      padding: 0 12px calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 16px);
+    }
+
+    .dua-label { padding-right: 80px; }
+
+    .copy-btn {
+      top: 12px;
+      right: 12px;
+      font-size: 0.62rem;
+      padding: 5px 10px;
+    }
+
+    .timer-display { letter-spacing: 2px; }
+
+    .info-grid { grid-template-columns: 1fr 1fr; }
+
+    footer { margin-bottom: env(safe-area-inset-bottom, 0); }
+  }
+
+  /* Very small screens */
+  @media (max-width: 360px) {
+    .info-grid { grid-template-columns: 1fr; }
+    .nav-mobile-btn { font-size: 0.52rem; }
+    .nav-mobile-btn .nav-icon { font-size: 1.1rem; }
+    .dua-arabic { font-size: 1.2rem; }
+  }
+
+  /* Landscape mobile */
+  @media (max-height: 500px) and (max-width: 900px) {
+    header { padding: 20px 16px 16px; }
+    .bismillah { font-size: 1.1rem; }
+    .title-main { font-size: 1.5rem; margin: 6px 0 4px; }
+    .title-sub { display: none; }
+    .tasbih-count { font-size: 3rem; }
+    .tasbih-btn { width: 90px; height: 90px; font-size: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Stars -->
+<div class="stars" id="stars"></div>
+
+<!-- Moon -->
+<div class="moon-deco">
+  <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M40 8 C20 8 8 22 8 40 C8 58 20 72 40 72 C30 62 28 50 30 40 C32 28 36 16 50 12 C46 9 43 8 40 8Z" fill="#c9a84c" opacity="0.9"/>
+    <path d="M50 12 C44 24 42 32 44 42 C46 52 52 60 58 66 C54 70 48 72 42 72 C28 72 16 60 16 46 C16 30 28 8 46 8 C47.5 8 49 9 50 12Z" fill="none" stroke="#c9a84c" stroke-width="0.5" opacity="0.3"/>
+    <!-- Star -->
+    <polygon points="62,18 64,24 70,24 65,28 67,34 62,30 57,34 59,28 54,24 60,24" fill="#c9a84c" opacity="0.85" transform="scale(0.8) translate(15,0)"/>
+  </svg>
+</div>
+
+<!-- Header -->
+<header>
+  <div class="bismillah">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+  <h1 class="title-main">Рамадан Карим</h1>
+  <p class="title-sub">Время поклонения · Дуа · Напоминания</p>
+</header>
+
+<!-- Desktop Tabs -->
+<div class="tabs-desktop">
+  <button class="tab-btn active" onclick="showSection('suhoor')">🌙 Сухур</button>
+  <button class="tab-btn" onclick="showSection('iftar')">🌅 Ифтар</button>
+  <button class="tab-btn" onclick="showSection('daily')">📿 Ежедневные дуа</button>
+  <button class="tab-btn" onclick="showSection('tasbih')">☀ Тасбих</button>
+  <button class="tab-btn" onclick="showSection('timer')">⏳ Таймер</button>
+  <button class="tab-btn" onclick="showSection('info')">📖 Советы</button>
+</div>
+
+<!-- Mobile Bottom Nav -->
+<nav class="nav-mobile">
+  <div class="nav-mobile-inner">
+    <button class="nav-mobile-btn active" onclick="showSection('suhoor')">
+      <span class="nav-icon">🌙</span>Сухур
+    </button>
+    <button class="nav-mobile-btn" onclick="showSection('iftar')">
+      <span class="nav-icon">🌅</span>Ифтар
+    </button>
+    <button class="nav-mobile-btn" onclick="showSection('daily')">
+      <span class="nav-icon">📿</span>Дуа
+    </button>
+    <button class="nav-mobile-btn" onclick="showSection('tasbih')">
+      <span class="nav-icon">☀</span>Зикр
+    </button>
+    <button class="nav-mobile-btn" onclick="showSection('timer')">
+      <span class="nav-icon">⏳</span>Таймер
+    </button>
+    <button class="nav-mobile-btn" onclick="showSection('info')">
+      <span class="nav-icon">📖</span>Советы
+    </button>
+  </div>
+</nav>
+
+<!-- Content -->
+<div class="content">
+
+  <!-- SUHOOR -->
+  <div class="section active" id="suhoor">
+    <div class="sec-title">Сухур — Предрассветная трапеза</div>
+
+    <div class="dua-card">
+      <button class="copy-btn" onclick="copyDua(this, 'نَوَيْتُ صَوْمَ غَدٍ عَنْ أَدَاءِ فَرِيضَةِ رَمَضَانَ هَذِهِ السَّنَةِ لِلّهِ تَعَالَى')">Копировать</button>
+      <div class="dua-label">Намерение на пост (Ният)</div>
+      <div class="dua-arabic">نَوَيْتُ صَوْمَ غَدٍ عَنْ أَدَاءِ فَرِيضَةِ رَمَضَانَ هَذِهِ السَّنَةِ لِلّهِ تَعَالَى</div>
+      <div class="dua-transliteration">Навайту саума гадин 'ан ада'и фаридати Рамадана хазихис-санати лилляхи та'аля</div>
+      <div class="dua-translation">Я намереваюсь поститься завтра, исполняя обязанность поста месяца Рамадан этого года ради Аллаха Всевышнего.</div>
+    </div>
+
+    <div class="dua-card">
+      <button class="copy-btn" onclick="copyDua(this, 'اللَّهُمَّ بَارِكْ لَنَا فِيمَا رَزَقْتَنَا وَقِنَا عَذَابَ النَّارِ')">Копировать</button>
+      <div class="dua-label">Дуа перед едой на Сухур</div>
+      <div class="dua-arabic">اللَّهُمَّ بَارِكْ لَنَا فِيمَا رَزَقْتَنَا وَقِنَا عَذَابَ النَّارِ</div>
+      <div class="dua-transliteration">Аллахумма барик лана фима разактана ва кина 'азабан-нар</div>
+      <div class="dua-translation">О Аллах, благослови нас в том, чем Ты нас наделил, и защити нас от наказания огня.</div>
+    </div>
+
+    <div class="dua-card">
+      <button class="copy-btn" onclick="copyDua(this, 'بِسْمِ اللهِ وَبَرَكَاتِهِ')">Копировать</button>
+      <div class="dua-label">Начало трапезы (Басмала)</div>
+      <div class="dua-arabic">بِسْمِ اللهِ وَبَرَكَاتِهِ</div>
+      <div class="dua-transliteration">Бисмиллях ва баракатих</div>
+      <div class="dua-translation">С именем Аллаха и Его благодатью.</div>
+      <span class="dua-source">Краткая форма, принятая при каждой трапезе</span>
+    </div>
+
+    <div class="dua-card">
+      <button class="copy-btn" onclick="copyDua(this, 'اللَّهُمَّ أَعِنِّي عَلَى صَوْمِي وَأَعْطِنِي قُوَّةً عَلَى قِيَامِي')">Копировать</button>
+      <div class="dua-label">Дуа на укрепление поста</div>
+      <div class="dua-arabic">اللَّهُمَّ أَعِنِّي عَلَى صَوْمِي وَأَعْطِنِي قُوَّةً عَلَى قِيَامِي</div>
+      <div class="dua-transliteration">Аллахумма а'инни 'аля саумия ва а'тыни кувватан 'аля кыямий</div>
+      <div class="dua-translation">О Аллах, помоги мне в моём посте и дай мне силы для ночного намаза.</div>
+    </div>
+  </div>
+
+  <!-- IFTAR -->
+  <div class="section" id="iftar">
+    <div class="sec-title">Ифтар — Разговение</div>
+
+    <div class="dua-card iftar-highlight">
+      <button class="copy-btn" onclick="copyDua(this, 'اللَّهُمَّ لَكَ صُمْتُ وَبِكَ آمَنْتُ وَعَلَيْكَ تَوَكَّلْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ')">Копировать</button>
+      <div class="dua-label">Главная дуа разговения</div>
+      <div class="dua-arabic">اللَّهُمَّ لَكَ صُمْتُ وَبِكَ آمَنْتُ وَعَلَيْكَ تَوَكَّلْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ</div>
+      <div class="dua-transliteration">Аллахумма ляка сумту ва бика аманту ва 'аляйка таваккалту ва 'аля ризкыка афтарту</div>
+      <div class="dua-translation">О Аллах, ради Тебя я постился, в Тебя уверовал, на Тебя положился, и Твоим уделом разговляюсь.</div>
+      <span class="dua-source">Абу Давуд, Ибн Маджа</span>
+    </div>
+
+    <div class="dua-card iftar-highlight">
+      <button class="copy-btn" onclick="copyDua(this, 'ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الأَجْرُ إِنْ شَاءَ اللهُ')">Копировать</button>
+      <div class="dua-label">Дуа после разговения</div>
+      <div class="dua-arabic">ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الأَجْرُ إِنْ شَاءَ اللهُ</div>
+      <div class="dua-transliteration">Захаба-з-зама'у ваб-талатил-'уруку ва сабата-л-аджру ин ша'а-Ллах</div>
+      <div class="dua-translation">Ушла жажда, увлажнились жилы, и вознаграждение утвердилось, если захочет Аллах.</div>
+      <span class="dua-source">Абу Давуд, хадис хасан</span>
+    </div>
+
+    <div class="dua-card iftar-highlight">
+      <button class="copy-btn" onclick="copyDua(this, 'اللَّهُمَّ إِنِّي أَسْأَلُكَ بِرَحْمَتِكَ الَّتِي وَسِعَتْ كُلَّ شَيْءٍ أَنْ تَغْفِرَ لِي')">Копировать</button>
+      <div class="dua-label">Дуа о прощении при ифтаре</div>
+      <div class="dua-arabic">اللَّهُمَّ إِنِّي أَسْأَلُكَ بِرَحْمَتِكَ الَّتِي وَسِعَتْ كُلَّ شَيْءٍ أَنْ تَغْفِرَ لِي</div>
+      <div class="dua-transliteration">Аллахумма инни ас'алюка бирахматикаллати васи'ат кулла шайин ан тагфира ли</div>
+      <div class="dua-translation">О Аллах, я прошу Тебя Твоей милостью, которая объемлет всё, — прости меня.</div>
+      <span class="dua-source">Ибн Маджа</span>
+    </div>
+
+    <div class="dua-card iftar-highlight">
+      <button class="copy-btn" onclick="copyDua(this, 'اللَّهُمَّ تَقَبَّلْ مِنِّي إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ')">Копировать</button>
+      <div class="dua-label">Принятие поста</div>
+      <div class="dua-arabic">اللَّهُمَّ تَقَبَّلْ مِنِّي إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ</div>
+      <div class="dua-transliteration">Аллахумма такаббаль минни иннака антас-сами'уль-'алим</div>
+      <div class="dua-translation">О Аллах, прими от меня — поистине, Ты Всеслышащий, Всезнающий.</div>
+    </div>
+  </div>
+
+  <!-- DAILY DUA -->
+  <div class="section" id="daily">
+    <div class="sec-title">Ежедневные дуа и зикр</div>
+
+    <div class="dua-card">
+      <button class="copy-btn" onclick="copyDua(this, 'سُبْحَانَ اللهِ وَبِحَمْدِهِ سُبْحَانَ اللهِ الْعَظِيمِ')">Копировать</button>
+      <div class="dua-label">Лёгкий и любимый зикр</div>
+      <div class="dua-arabic">سُبْحَانَ اللهِ وَبِحَمْدِهِ سُبْحَانَ اللهِ الْعَظِيمِ</div>
+      <div class="dua-transliteration">Субхана-Ллахи ва бихамдихи, субхана-Ллахиль-'азым</div>
+      <div class="dua-translation">Пречист Аллах и хвала Ему, Пречист Аллах Великий.</div>
+      <span class="dua-source">Бухари — «Две фразы, лёгкие на языке, тяжёлые на весах»</span>
+    </div>
+
+    <div class="dua-card">
+      <button class="copy-btn" onclick="copyDua(this, 'اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي')">Копировать</button>
+      <div class="dua-label">Дуа Ночи Предопределения (Лейлятуль-Кадр)</div>
+      <div class="dua-arabic">اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي</div>
+      <div class="dua-transliteration">Аллахумма иннака 'афувун тухиббуль-'афва фа'фу 'анни</div>
+      <div class="dua-translation">О Аллах, поистине, Ты — Прощающий, Ты любишь прощение — прости же меня.</div>
+      <span class="dua-source">Тирмизи — хадис Аиши (р.а.)</span>
+    </div>
+
+    <div class="dua-card">
+      <button class="copy-btn" onclick="copyDua(this, 'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ')">Копировать</button>
+      <div class="dua-label">Универсальная дуа (из Корана)</div>
+      <div class="dua-arabic">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</div>
+      <div class="dua-transliteration">Раббана атина фид-дунйя хасанатан ва фил-ахirati хасанатан ва кина 'азабан-нар</div>
+      <div class="dua-translation">Господь наш, даруй нам добро в этом мире и добро в мире вечном, и защити нас от наказания огня.</div>
+      <span class="dua-source">Коран 2:201</span>
+    </div>
+
+    <div class="dua-card">
+      <button class="copy-btn" onclick="copyDua(this, 'أَسْتَغْفِرُ اللهَ الْعَظِيمَ الَّذِي لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ')">Копировать</button>
+      <div class="dua-label">Истигфар (прошение прощения)</div>
+      <div class="dua-arabic">أَسْتَغْفِرُ اللهَ الْعَظِيمَ الَّذِي لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ</div>
+      <div class="dua-transliteration">Астагфиру-Ллахаль-'азымаль-лязи ля иляха илля хуваль-хаййуль-кайюму ва атубу иляйх</div>
+      <div class="dua-translation">Прошу прощения у Аллаха Великого, кроме Которого нет иного бога, Живого, Вечносущего, и приношу Ему покаяние.</div>
+      <span class="dua-source">Тирмизи — стирает грехи, даже если их много, как морская пена</span>
+    </div>
+
+    <div class="dua-card">
+      <button class="copy-btn" onclick="copyDua(this, 'لاَ إِلَهَ إِلاَّ اللهُ وَحْدَهُ لاَ شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ')">Копировать</button>
+      <div class="dua-label">Утренний и вечерний зикр</div>
+      <div class="dua-arabic">لاَ إِلَهَ إِلاَّ اللهُ وَحْدَهُ لاَ شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ</div>
+      <div class="dua-transliteration">Ля иляха илля-Ллаху вахдаху ля шарика лях, ляхуль-мульку ва ляхуль-хамду ва хуа 'аля кулли шай'ин кадир</div>
+      <div class="dua-translation">Нет бога, кроме Аллаха, Единого, нет у Него сотоварища, Ему принадлежит власть, Ему хвала, и Он над всем властен.</div>
+      <span class="dua-source">Бухари — 100 раз в день = освобождение 10 рабов + 100 добрых дел</span>
+    </div>
+  </div>
+
+  <!-- TASBIH -->
+  <div class="section" id="tasbih">
+    <div class="sec-title">Тасбих — Счётчик зикра</div>
+
+    <div class="tasbih-wrap">
+      <div class="tasbih-count" id="tasbih-count">0</div>
+      <div class="tasbih-label" id="tasbih-current-label">سُبْحَانَ اللهِ</div>
+      <div class="tasbih-sub" id="tasbih-current-ru">Субханаллах</div>
+      <button class="tasbih-btn" onclick="incrementTasbih()">☽</button>
+      <div class="tasbih-progress"><div class="tasbih-progress-bar" id="progress-bar" style="width:0%"></div></div>
+      <div class="tasbih-target" id="tasbih-target-label">Цель: 33</div>
+      <div class="tasbih-controls">
+        <select class="tasbih-select" onchange="changeTasbih(this)">
+          <option value="subhan|سُبْحَانَ اللهِ|Субханаллах|33">Субханаллах — 33</option>
+          <option value="alhamd|الْحَمْدُ لِلهِ|Альхамдулиллях|33">Альхамдулиллях — 33</option>
+          <option value="allahu|اللهُ أَكْبَرُ|Аллаху Акбар|34">Аллаху Акбар — 34</option>
+          <option value="lailah|لاَ إِلَهَ إِلاَّ اللهُ|Ля иляха иллаллах|100">Ля иляха иллаллах — 100</option>
+          <option value="astag|أَسْتَغْفِرُ اللهَ|Астагфируллах|100">Астагфируллах — 100</option>
+        </select>
+        <button class="tasbih-reset" onclick="resetTasbih()">↺ Сброс</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIMER -->
+  <div class="section" id="timer">
+    <div class="sec-title">Таймер Поста</div>
+
+    <div class="timer-box">
+      <div class="timer-title">🌙 До Ифтара (разговения)</div>
+      <div class="timer-display" id="iftar-countdown">--:--:--</div>
+      <div class="timer-label">часы : минуты : секунды</div>
+      <div class="time-input-group">
+        <label>Время ифтара:</label>
+        <input type="time" id="iftar-time" value="19:30" onchange="updateTimers()">
+      </div>
+    </div>
+
+    <div class="timer-box">
+      <div class="timer-title">⭐ До Сухура</div>
+      <div class="timer-display" id="suhoor-countdown">--:--:--</div>
+      <div class="timer-label">часы : минуты : секунды</div>
+      <div class="time-input-group">
+        <label>Время сухура:</label>
+        <input type="time" id="suhoor-time" value="04:30" onchange="updateTimers()">
+      </div>
+    </div>
+
+    <div class="ornament">✦ ✦ ✦</div>
+
+    <div class="info-grid" style="margin-top:0">
+      <div class="info-card">
+        <div class="info-icon">🌟</div>
+        <h3>Сухур — сунна</h3>
+        <p>Пророк ﷺ сказал: «Совершайте сухур, ибо в нём — благодать».<br><em style="color:var(--gold-light);font-size:0.75rem">Бухари и Муслим</em></p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">🌅</div>
+        <h3>Ифтар — поспеши</h3>
+        <p>«Люди продолжают пребывать в благополучии, пока торопятся с разговением».<br><em style="color:var(--gold-light);font-size:0.75rem">Бухари и Муслим</em></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- INFO -->
+  <div class="section" id="info">
+    <div class="sec-title">Советы и напоминания</div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-icon">💧</div>
+        <h3>Питьевой режим</h3>
+        <p>Между ифтаром и сухуром выпивайте 8–10 стаканов воды. Избегайте кофе и газировок — они усиливают жажду.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">🍱</div>
+        <h3>Питание</h3>
+        <p>Начинайте ифтар с фиников и воды — так делал Пророк ﷺ. На сухур ешьте медленные углеводы: овсянку, яйца, орехи.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">😴</div>
+        <h3>Сон</h3>
+        <p>Старайтесь спать 6–7 часов. Короткий дневной сон (20 мин) помогает восстановить силы без нарушения ночного сна.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">📖</div>
+        <h3>Коран</h3>
+        <p>Цель — прочесть весь Коран за месяц. Это 20 страниц в день или около 1 джуза. После каждого намаза — несколько страниц.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">🌙</div>
+        <h3>Ночи Силы</h3>
+        <p>Ищите Лейлятуль-Кадр в нечётные ночи последних 10 дней Рамадана: 21, 23, 25, 27, 29-я ночи.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">🤲</div>
+        <h3>Дуа во время поста</h3>
+        <p>Три дуа не отвергаются: дуа постящегося, дуа путника и дуа притеснённого.<br><em style="color:var(--gold-light);font-size:0.75rem">Тирмизи</em></p>
+      </div>
+    </div>
+
+    <div class="dua-card" style="text-align:center">
+      <div class="dua-arabic" style="text-align:center; font-size:1.3rem">رَمَضَانُ مُبَارَكٌ</div>
+      <div class="dua-translation" style="text-align:center; margin-top:10px">Да примет Аллах наши посты, молитвы и добрые дела! 🤲</div>
+    </div>
+  </div>
+
+</div>
+
+<footer>رَمَضَانُ كَرِيمٌ · Рамадан Карим · Пусть Аллах примет</footer>
+
+<script>
+// Generate stars
+const starsEl = document.getElementById('stars');
+for (let i = 0; i < 120; i++) {
+  const star = document.createElement('div');
+  star.className = 'star';
+  const size = Math.random() * 2.5 + 0.5;
+  star.style.cssText = `
+    width:${size}px; height:${size}px;
+    top:${Math.random()*100}%;
+    left:${Math.random()*100}%;
+    --dur:${(Math.random()*4+2).toFixed(1)}s;
+    animation-delay:${(Math.random()*5).toFixed(1)}s;
+  `;
+  starsEl.appendChild(star);
+}
+
+// Tabs
+const TABS = ['suhoor','iftar','daily','tasbih','timer','info'];
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.nav-mobile-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const idx = TABS.indexOf(id);
+  document.querySelectorAll('.tab-btn')[idx].classList.add('active');
+  document.querySelectorAll('.nav-mobile-btn')[idx].classList.add('active');
+  // Scroll to top of content on mobile
+  if (window.innerWidth <= 600) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Copy dua
+function copyDua(btn, text) {
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ Скопировано';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Копировать'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+
+// Tasbih
+let tasbihCount = 0;
+let tasbihTarget = 33;
+
+const tasbihItems = {
+  subhan: { arabic: 'سُبْحَانَ اللهِ', ru: 'Субханаллах', target: 33 },
+  alhamd: { arabic: 'الْحَمْدُ لِلهِ', ru: 'Альхамдулиллях', target: 33 },
+  allahu: { arabic: 'اللهُ أَكْبَرُ', ru: 'Аллаху Акбар', target: 34 },
+  lailah: { arabic: 'لاَ إِلَهَ إِلاَّ اللهُ', ru: 'Ля иляха иллаллах', target: 100 },
+  astag:  { arabic: 'أَسْتَغْفِرُ اللهَ', ru: 'Астагфируллах', target: 100 },
+};
+
+function incrementTasbih() {
+  tasbihCount++;
+  const el = document.getElementById('tasbih-count');
+  el.textContent = tasbihCount;
+  el.classList.add('bump');
+  setTimeout(() => el.classList.remove('bump'), 120);
+  // vibrate
+  if (navigator.vibrate) navigator.vibrate(30);
+  updateProgress();
+  if (tasbihCount === tasbihTarget) {
+    setTimeout(() => { if (confirm(`🎉 ${tasbihTarget} достигнуто! Сбросить?`)) resetTasbih(); }, 300);
+  }
+}
+
+function updateProgress() {
+  const pct = Math.min((tasbihCount / tasbihTarget) * 100, 100);
+  document.getElementById('progress-bar').style.width = pct + '%';
+  document.getElementById('tasbih-target-label').textContent = `Цель: ${tasbihTarget} | Осталось: ${Math.max(tasbihTarget - tasbihCount, 0)}`;
+}
+
+function changeTasbih(sel) {
+  const key = sel.value.split('|')[0];
+  const item = tasbihItems[key];
+  tasbihTarget = item.target;
+  document.getElementById('tasbih-current-label').textContent = item.arabic;
+  document.getElementById('tasbih-current-ru').textContent = item.ru;
+  resetTasbih();
+}
+
+function resetTasbih() {
+  tasbihCount = 0;
+  document.getElementById('tasbih-count').textContent = '0';
+  updateProgress();
+}
+
+// Timer
+function updateTimers() {
+  const now = new Date();
+  const iftarVal = document.getElementById('iftar-time').value;
+  const suhoorVal = document.getElementById('suhoor-time').value;
+
+  function timeToMs(val) {
+    const [h, m] = val.split(':').map(Number);
+    const d = new Date();
+    d.setHours(h, m, 0, 0);
+    if (d <= now) d.setDate(d.getDate() + 1);
+    return d - now;
+  }
+
+  function formatMs(ms) {
+    if (ms < 0) return '00:00:00';
+    const h = Math.floor(ms / 3600000);
+    const m = Math.floor((ms % 3600000) / 60000);
+    const s = Math.floor((ms % 60000) / 1000);
+    return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  }
+
+  document.getElementById('iftar-countdown').textContent = formatMs(timeToMs(iftarVal));
+  document.getElementById('suhoor-countdown').textContent = formatMs(timeToMs(suhoorVal));
+}
+
+updateTimers();
+setInterval(updateTimers, 1000);
+</script>
+</body>
+</html>
